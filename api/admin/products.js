@@ -1,3 +1,4 @@
+import { del } from '@vercel/blob';
 import { getSupabaseAdmin } from '../_lib/supabase.js';
 import { json, verifySession } from '../_lib/auth.js';
 
@@ -55,6 +56,22 @@ export default async function handler(req, res) {
     if (req.method === 'DELETE') {
       const id = req.query.id;
       if (!id) return json(res, 400, { error: 'Product id is required' });
+
+      const { data: images, error: imagesError } = await supabase
+        .from('product_images').select('blob_url').eq('product_id', id);
+      if (imagesError) throw imagesError;
+
+      const { error: imageRowsError } = await supabase
+        .from('product_images').delete().eq('product_id', id);
+      if (imageRowsError) throw imageRowsError;
+
+      for (const image of images || []) {
+        if (!image.blob_url) continue;
+        try { await del(image.blob_url); } catch (blobError) {
+          console.error('Failed to delete product image blob:', blobError);
+        }
+      }
+
       const { error } = await supabase.from('products').delete().eq('id', id);
       if (error) throw error;
       return json(res, 200, { deleted: true });

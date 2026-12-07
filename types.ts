@@ -1,3 +1,10 @@
+export interface ProductImage {
+  id: string;
+  url: string;
+  pathname?: string;
+  displayOrder?: number;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -9,6 +16,7 @@ export interface Product {
   isCustom?: boolean;
   category: 'saree' | 'set-mundu' | 'kurta-set' | 'bridal' | 'accessories';
   images: string[];
+  imageRecords?: ProductImage[];
   material: string;
   sizes: string[];
   description: string;

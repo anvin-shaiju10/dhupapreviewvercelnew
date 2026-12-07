@@ -14,10 +14,22 @@ export const ProductsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProducts().then(value => {
-      setProducts(value);
-      setLoading(false);
-    });
+    const reload = () => {
+      setLoading(true);
+      fetchProducts().then(value => {
+        setProducts(value);
+        setLoading(false);
+      });
+    };
+
+    reload();
+    window.addEventListener('dhupa-products-updated', reload);
+    window.addEventListener('storage', reload);
+
+    return () => {
+      window.removeEventListener('dhupa-products-updated', reload);
+      window.removeEventListener('storage', reload);
+    };
   }, []);
 
   return (

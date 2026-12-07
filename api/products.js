@@ -26,6 +26,14 @@ export default async function handler(req, res) {
       images: (product.product_images || [])
         .sort((a, b) => a.display_order - b.display_order)
         .map(image => image.blob_url),
+      imageRecords: (product.product_images || [])
+        .sort((a, b) => a.display_order - b.display_order)
+        .map(image => ({
+          id: image.id,
+          url: image.blob_url,
+          pathname: image.blob_pathname,
+          displayOrder: image.display_order,
+        })),
       material: product.material || '',
       sizes: product.sizes || [],
       description: product.description || '',
