@@ -5,7 +5,6 @@ import react from '@vitejs/plugin-react';
 import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import { put, del } from '@vercel/blob';
-import { ensureSeedCatalog } from './api/_lib/seedCatalog.js';
 
 function readJson(req: any): Promise<any> {
   return new Promise((resolve, reject) => {
@@ -123,8 +122,6 @@ function localSupabaseApi(env: Record<string, string>) {
       server.middlewares.use(async (req: any, res: any, next: any) => {
         if (req.url === '/api/products' && req.method === 'GET') {
           if (!supabase) return sendJson(res, 500, { error: 'Supabase environment variables are missing or invalid' });
-
-          await ensureSeedCatalog(supabase);
 
           const { data: products, error } = await supabase
             .from('products')

@@ -29,8 +29,15 @@ export const Admin: React.FC = () => {
   const [loading, setLoading] = useState(false);
 
   const load = async () => {
-    const liveProducts = await fetchProducts();
-    setProducts(liveProducts);
+    setLoading(true);
+    try {
+      const liveProducts = await fetchProducts();
+      setProducts(liveProducts);
+    } catch {
+      setError('Unable to load products. Please refresh and try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -283,6 +290,7 @@ export const Admin: React.FC = () => {
         </div>
 
         {error && <p className="mb-6 text-red-700">{error}</p>}
+        {loading && products.length === 0 && <p className="mb-6 text-brand-charcoal/60">Loading products…</p>}
 
         {!draft.id && (
           <form onSubmit={saveProduct} className="bg-white p-6 mb-10 border border-brand-charcoal/10">

@@ -15,10 +15,24 @@ export const ProductsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     const reload = () => {
+      try {
+        const cached = localStorage.getItem('dhupa-cached-live-products');
+        if (cached) {
+          const value = JSON.parse(cached);
+          if (Array.isArray(value) && value.length > 0) {
+            setProducts(value);
+            setLoading(false);
+          }
+        }
+      } catch {
+        // Ignore invalid cached data.
+      }
+
       setLoading(true);
       fetchProducts().then(value => {
         setProducts(value);
         setLoading(false);
+        try { localStorage.setItem('dhupa-cached-live-products', JSON.stringify(value)); } catch {}
       });
     };
 

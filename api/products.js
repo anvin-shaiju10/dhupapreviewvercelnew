@@ -1,13 +1,11 @@
 import { getSupabaseAdmin } from './_lib/supabase.js';
 import { json } from './_lib/auth.js';
-import { ensureSeedCatalog } from './_lib/seedCatalog.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return json(res, 405, { error: 'Method not allowed' });
 
   try {
     const supabase = getSupabaseAdmin();
-    await ensureSeedCatalog(supabase);
     const { data: products, error } = await supabase
       .from('products')
       .select('*, product_images(id, blob_url, blob_pathname, display_order)');
@@ -43,7 +41,7 @@ export default async function handler(req, res) {
       isSoldOut: Boolean(product.is_sold_out),
     }));
 
-    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
     return json(res, 200, mapped);
   } catch (error) {
     return json(res, 500, { error: error.message || 'Unable to load products' });
