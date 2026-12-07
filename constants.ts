@@ -1,6 +1,6 @@
 
 export const BRAND_NAME = "DHUPA"; // Uppercase for couture feel
-export const WHATSAPP_NUMBER = "919876543210"; 
+export const WHATSAPP_NUMBER = "918139062588";
 export const CURRENCY = "₹";
 
 export const NAVIGATION_LINKS = [
@@ -16,3 +16,4 @@ export const SOCIAL_LINKS = {
   facebook: "https://facebook.com",
   pinterest: "https://pinterest.com"
 };
+
