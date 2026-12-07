@@ -123,34 +123,56 @@ export const Admin: React.FC = () => {
 
         {error && <p className="mb-6 text-red-700">{error}</p>}
 
-        <form onSubmit={saveProduct} className="grid md:grid-cols-2 gap-4 bg-white p-6 mb-10 border border-brand-charcoal/10">
-          <input required placeholder="Title" value={draft.title} onChange={e => setDraft({...draft, title: e.target.value})} className="border p-3" />
-          <input required placeholder="Slug" value={draft.slug} onChange={e => setDraft({...draft, slug: e.target.value})} className="border p-3" />
-          <input required placeholder="SKU" value={draft.sku} onChange={e => setDraft({...draft, sku: e.target.value})} className="border p-3" />
-          <input required type="number" placeholder="Price" value={draft.price} onChange={e => setDraft({...draft, price: Number(e.target.value)})} className="border p-3" />
-          <select value={draft.category} onChange={e => setDraft({...draft, category: e.target.value as Product['category']})} className="border p-3">
-            <option value="saree">Saree</option><option value="set-mundu">Set Mundu</option>
-            <option value="kurta-set">Kurta Set</option><option value="bridal">Bridal</option><option value="accessories">Accessories</option>
-          </select>
-          <label className="flex items-center gap-3"><input type="checkbox" checked={Boolean(draft.isSoldOut)} onChange={e => setDraft({...draft, isSoldOut: e.target.checked})} /> Sold out</label>
-          <textarea placeholder="Description" value={draft.description} onChange={e => setDraft({...draft, description: e.target.value})} className="border p-3 md:col-span-2 min-h-24" />
-          <div className="md:col-span-2 flex gap-3">
-            <button disabled={loading} className="bg-brand-charcoal text-white px-6 py-3">{draft.id ? 'Save Changes' : 'Create Product'}</button>
-            {draft.id && <button type="button" onClick={() => setDraft(emptyProduct)} className="border px-6 py-3">Cancel</button>}
-          </div>
-        </form>
+        {!draft.id && (
+          <form onSubmit={saveProduct} className="grid md:grid-cols-2 gap-4 bg-white p-6 mb-10 border border-brand-charcoal/10">
+            <input required placeholder="Title" value={draft.title} onChange={e => setDraft({...draft, title: e.target.value})} className="border p-3" />
+            <input required placeholder="Slug" value={draft.slug} onChange={e => setDraft({...draft, slug: e.target.value})} className="border p-3" />
+            <input required placeholder="SKU" value={draft.sku} onChange={e => setDraft({...draft, sku: e.target.value})} className="border p-3" />
+            <input required type="number" placeholder="Price" value={draft.price} onChange={e => setDraft({...draft, price: Number(e.target.value)})} className="border p-3" />
+            <select value={draft.category} onChange={e => setDraft({...draft, category: e.target.value as Product['category']})} className="border p-3">
+              <option value="saree">Saree</option><option value="set-mundu">Set Mundu</option>
+              <option value="kurta-set">Kurta Set</option><option value="bridal">Bridal</option><option value="accessories">Accessories</option>
+            </select>
+            <label className="flex items-center gap-3"><input type="checkbox" checked={Boolean(draft.isSoldOut)} onChange={e => setDraft({...draft, isSoldOut: e.target.checked})} /> Sold out</label>
+            <textarea placeholder="Description" value={draft.description} onChange={e => setDraft({...draft, description: e.target.value})} className="border p-3 md:col-span-2 min-h-24" />
+            <div className="md:col-span-2 flex gap-3">
+              <button disabled={loading} className="bg-brand-charcoal text-white px-6 py-3">Create Product</button>
+            </div>
+          </form>
+        )}
 
         <div className="space-y-4">
           {products.map(product => (
-            <article key={product.id} className="grid md:grid-cols-[80px_1fr_auto] gap-4 items-center bg-white p-4 border border-brand-charcoal/10">
-              <img src={product.images[0]} alt="" className="w-20 h-20 object-cover" />
-              <div><h2 className="font-serif text-xl">{product.title}</h2><p className="text-sm">₹{product.price} • {product.category}</p></div>
-              <div className="flex flex-wrap gap-3 text-sm">
-                <label className="border px-3 py-2 cursor-pointer">Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={e => e.target.files?.[0] && uploadImage(product.id, e.target.files[0])} /></label>
-                <button onClick={() => editProduct(product)} className="border px-3 py-2">Edit</button>
-                <button onClick={() => deleteProduct(product.id)} className="border border-red-300 text-red-700 px-3 py-2">Delete</button>
-              </div>
-            </article>
+            <React.Fragment key={product.id}>
+              <article className="grid md:grid-cols-[80px_1fr_auto] gap-4 items-center bg-white p-4 border border-brand-charcoal/10">
+                <img src={product.images[0]} alt="" className="w-20 h-20 object-cover" />
+                <div><h2 className="font-serif text-xl">{product.title}</h2><p className="text-sm">₹{product.price} • {product.category}</p></div>
+                <div className="flex flex-wrap gap-3 text-sm">
+                  <label className="border px-3 py-2 cursor-pointer">Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={e => e.target.files?.[0] && uploadImage(product.id, e.target.files[0])} /></label>
+                  <button onClick={() => editProduct(product)} className="border px-3 py-2">Edit</button>
+                  <button onClick={() => deleteProduct(product.id)} className="border border-red-300 text-red-700 px-3 py-2">Delete</button>
+                </div>
+              </article>
+
+              {draft.id === product.id && (
+                <form onSubmit={saveProduct} className="grid md:grid-cols-2 gap-4 bg-white p-6 border border-brand-charcoal/10 -mt-2">
+                  <input required placeholder="Title" value={draft.title} onChange={e => setDraft({...draft, title: e.target.value})} className="border p-3" />
+                  <input required placeholder="Slug" value={draft.slug} onChange={e => setDraft({...draft, slug: e.target.value})} className="border p-3" />
+                  <input required placeholder="SKU" value={draft.sku} onChange={e => setDraft({...draft, sku: e.target.value})} className="border p-3" />
+                  <input required type="number" placeholder="Price" value={draft.price} onChange={e => setDraft({...draft, price: Number(e.target.value)})} className="border p-3" />
+                  <select value={draft.category} onChange={e => setDraft({...draft, category: e.target.value as Product['category']})} className="border p-3">
+                    <option value="saree">Saree</option><option value="set-mundu">Set Mundu</option>
+                    <option value="kurta-set">Kurta Set</option><option value="bridal">Bridal</option><option value="accessories">Accessories</option>
+                  </select>
+                  <label className="flex items-center gap-3"><input type="checkbox" checked={Boolean(draft.isSoldOut)} onChange={e => setDraft({...draft, isSoldOut: e.target.checked})} /> Sold out</label>
+                  <textarea placeholder="Description" value={draft.description} onChange={e => setDraft({...draft, description: e.target.value})} className="border p-3 md:col-span-2 min-h-24" />
+                  <div className="md:col-span-2 flex gap-3">
+                    <button disabled={loading} className="bg-brand-charcoal text-white px-6 py-3">Save Changes</button>
+                    <button type="button" onClick={() => setDraft(emptyProduct)} className="border px-6 py-3">Cancel</button>
+                  </div>
+                </form>
+              )}
+            </React.Fragment>
           ))}
         </div>
       </div>
