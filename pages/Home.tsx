@@ -1,17 +1,18 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { ProductCard } from '../components/product/ProductCard';
-import { PRODUCTS, COLLECTIONS, HOME_CATEGORIES, JOURNAL_POSTS } from '../data/mockProducts';
+import { COLLECTIONS, HOME_CATEGORIES, JOURNAL_POSTS } from '../data/mockProducts';
 import { MEDIA } from '../lib/media';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ImageWithFallback } from '../components/common/ImageWithFallback';
 import { VideoBackground } from '../components/common/VideoBackground';
+import { useProducts } from '../context/ProductsContext';
 
 export const Home: React.FC = () => {
-  const newArrivals = PRODUCTS.filter(p => p.isNewArrival).slice(0, 4);
+  const { products } = useProducts();
+  const newArrivals = products.filter(p => p.isNewArrival).slice(0, 4);
   const { scrollY } = useScroll();
   
   // Parallax Values

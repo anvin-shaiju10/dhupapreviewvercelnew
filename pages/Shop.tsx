@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/product/ProductCard';
-import { PRODUCTS } from '../data/mockProducts';
+import { useProducts } from '../context/ProductsContext';
 import { FilterState } from '../types';
 import { SlidersHorizontal, ChevronDown } from 'lucide-react';
 
@@ -10,6 +10,8 @@ export const Shop: React.FC = () => {
   const categoryParam = searchParams.get('category') as FilterState | null;
   const [activeFilter, setActiveFilter] = useState<FilterState>(categoryParam || 'all');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+
+  const { products } = useProducts();
 
   const filters: { label: string; value: FilterState }[] = [
     { label: 'View All', value: 'all' },
@@ -30,9 +32,9 @@ export const Shop: React.FC = () => {
   };
 
   const filteredProducts = useMemo(() => {
-    if (activeFilter === 'all') return PRODUCTS;
-    return PRODUCTS.filter(p => p.category === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === 'all') return products;
+    return products.filter(p => p.category === activeFilter);
+  }, [activeFilter, products]);
 
   return (
     <div className="pt-24 min-h-screen bg-brand-ivory">

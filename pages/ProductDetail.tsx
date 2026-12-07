@@ -1,16 +1,16 @@
-
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { PRODUCTS } from '../data/mockProducts';
 import { Button } from '../components/ui/Button';
 import { generateWhatsAppLink } from '../utils/helpers';
 import { WHATSAPP_NUMBER } from '../constants';
 import { useCart } from '../context/CartContext';
 import { ImageWithFallback } from '../components/common/ImageWithFallback';
+import { useProducts } from '../context/ProductsContext';
 
 export const ProductDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const product = PRODUCTS.find(p => p.slug === slug);
+  const { products } = useProducts();
+  const product = products.find(p => p.slug === slug);
   const [selectedSize, setSelectedSize] = useState<string>("");
   const { addToCart } = useCart();
   const isSoldOut = Boolean(product?.isSoldOut);
