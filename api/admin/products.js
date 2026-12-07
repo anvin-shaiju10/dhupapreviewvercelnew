@@ -33,22 +33,36 @@ export default async function handler(req, res) {
     if (req.method === 'PUT') {
       const b = req.body;
       if (!b.id) return json(res, 400, { error: 'Product id is required' });
-      const { data, error } = await supabase.from('products').update({
+
+      const values = {
         slug: b.slug,
         sku: b.sku,
         title: b.title,
         price: b.price,
-        original_price: b.originalPrice || null,
-        discount_percent: b.discountPercent || null,
+        original_price: b.originalPrice ?? null,
+        discount_percent: b.discountPercent ?? null,
         is_custom: Boolean(b.isCustom),
         category: b.category,
         material: b.material || '',
-        sizes: b.sizes || [],
+        sizes: Array.isArray(b.sizes) ? b.sizes : [],
         description: b.description || '',
         designer_note: b.designerNote || '',
         is_new_arrival: Boolean(b.isNewArrival),
         is_sold_out: Boolean(b.isSoldOut),
-      }).eq('id', b.id).select().single();
+      };
+
+      const { data: existing, error: lookupError } = await supabase
+        .from('products').select('id').eq('id', b.id).maybeSingle();
+      if (lookupError) throw lookupError;
+
+      if (!existing) {
+        const { data, error } = await supabase.from('products').upsert({ id: b.id, ...values }, { onConflict: 'id' }).select().single();
+        if (error) throw error;
+        return json(res, 200, data);
+      }
+
+      const { data, error } = await supabase
+        .from('products').update(values).eq('id', b.id).select().single();
       if (error) throw error;
       return json(res, 200, data);
     }
@@ -79,6 +93,11 @@ export default async function handler(req, res) {
 
     return json(res, 405, { error: 'Method not allowed' });
   } catch (error) {
-    return json(res, 500, { error: error.message || 'Product operation failed' });
+    return json(res, 500, {
+      error: error.message || 'Product operation failed',
+      code: error.code || null,
+      details: error.details || null,
+      hint: error.hint || null,
+    });
   }
 }

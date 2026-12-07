@@ -90,7 +90,7 @@ export const Admin: React.FC = () => {
           return;
         }
 
-        setError(data?.error || `Unable to save product (${response.status})`);
+        setError(data?.error ? `${data.error}${data.code ? ` [${data.code}]` : ''}${data.hint ? ` — ${data.hint}` : ''}` : `Unable to save product (${response.status})`);
         return;
       }
 
