@@ -14,7 +14,7 @@ export default async function handler(req, res) {
       if (!/^image\/(jpeg|png|webp|gif)$/i.test(contentType || '')) return json(res, 400, { error: 'Unsupported image type' });
 
       const file = Buffer.from(base64, 'base64');
-      if (file.length > 8 * 1024 * 1024) return json(res, 400, { error: 'Image must be 8 MB or smaller' });
+      if (file.length > 3 * 1024 * 1024) return json(res, 400, { error: 'Upload not possible: the file is more than 3 MB. Please try with a smaller file.' });
 
       const safeName = fileName.replace(/[^a-zA-Z0-9_.-]/g, '-');
       const timestamp = Date.now();

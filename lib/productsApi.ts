@@ -8,7 +8,7 @@ export async function fetchProducts(): Promise<Product[]> {
     const response = await fetch('/api/products', { cache: 'no-store' });
     if (!response.ok) throw new Error('Unable to load live products');
     const data = await response.json();
-    if (Array.isArray(data)) liveProducts = data;
+    if (Array.isArray(data) && data.length > 0) liveProducts = data;
   } catch {
     // Continue to browser-local preview data only if the live API is unavailable.
   }
