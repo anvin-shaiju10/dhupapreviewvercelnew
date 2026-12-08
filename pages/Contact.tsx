@@ -39,7 +39,7 @@ export const Contact: React.FC = () => {
 
               <div>
                 <p className="text-xs uppercase tracking-[0.35em] text-brand-charcoal/70 mb-2">Address</p>
-                <a href="https://www.google.com/search?safe=active&sca_esv=e6a29cf1639526a4&rlz=1C1CHBF_enIN1128IN1128&sxsrf=APpeQnu7DzFNPmQGtTZia687kFMVC44PdA:1785152909999&q=dhupa+kochi+address&ludocid=14002029688364751061&sa=X&ved=2ahUKEwi7wsfo5PKVAxW0U2wGHQ6qFSwQ6BN6BAgwEAI" target="_blank" rel="noreferrer" className="text-brand-charcoal font-medium hover:text-brand-gold block">
+                <a href="https://www.google.com/maps/search/?api=1&query=Therummail+Lake+View%2C+ERA+19%2C+Sunoro+Church+Ln%2C+Kadavanthra+P.O%2C+Elamkulam%2C+Kochi%2C+Ernakulam%2C+Kerala+682020" target="_blank" rel="noreferrer" className="text-brand-charcoal font-medium hover:text-brand-gold block">
                   Therummail Lake View, ERA 19, Sunoro Church Ln, Kadavanthra P.O, Elamkulam, Kochi, Ernakulam, Kerala 682020
                 </a>
               </div>
@@ -48,6 +48,13 @@ export const Contact: React.FC = () => {
                 <p className="text-xs uppercase tracking-[0.35em] text-brand-charcoal/70 mb-2">Phone</p>
                 <a href="tel:+918139062588" className="text-brand-charcoal font-semibold hover:text-brand-gold block">
                   +91 81390 62588
+                </a>
+              </div>
+
+              <div>
+                <p className="text-xs uppercase tracking-[0.35em] text-brand-charcoal/70 mb-2">Email</p>
+                <a href="mailto:dhupa996@gmail.com" className="text-brand-charcoal font-semibold hover:text-brand-gold block">
+                  dhupa996@gmail.com
                 </a>
               </div>
 
@@ -62,7 +69,7 @@ export const Contact: React.FC = () => {
             <div className="space-y-6">
               <div>
                 <p className="text-xs uppercase tracking-[0.35em] text-brand-charcoal/70 mb-2">Reviews</p>
-                <a href="https://www.google.com/search?safe=active&sca_esv=e6a29cf1639526a4&rlz=1C1CHBF_enIN1128IN1128&sxsrf=APpeQnu7DzFNPmQGtTZia687kFMVC44PdA:1785152909999&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_37bslaXhznYE-RpuTmVPYxj8Jh4tM82OWNrKVllCjU2fEjpcS8u0qawjtYLf33X3tnzkO6bsMbPdGODJZdW3qX6e5ur&q=Dhupa+Reviews&sa=X&ved=2ahUKEwi7wsfo5PKVAxW0U2wGHQ6qFSwQ0bkNegQILRAH" target="_blank" rel="noreferrer" className="text-brand-charcoal font-semibold hover:text-brand-gold block">
+                <a href="https://www.google.com/search?q=Dhupa+Reviews" target="_blank" rel="noreferrer" className="text-brand-charcoal font-semibold hover:text-brand-gold block">
                   Read Reviews
                 </a>
               </div>
