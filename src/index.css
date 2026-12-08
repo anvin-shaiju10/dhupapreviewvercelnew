@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #FDFBF7;
+  color: #1A1A1A;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #FDFBF7; }
+::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 0; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (max-width: 767px) {
+  #root { overflow-x: clip; }
+
+  header.fixed {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .text-9xl { font-size: clamp(2.75rem, 12vw, 4rem) !important; }
+  .text-8xl { font-size: clamp(2.5rem, 10vw, 3.5rem) !important; }
+  .text-7xl { font-size: clamp(2.25rem, 9vw, 3rem) !important; }
+  .text-6xl { font-size: clamp(2rem, 8vw, 2.75rem) !important; }
+  .text-5xl { font-size: clamp(1.875rem, 7vw, 2.5rem) !important; }
+  .text-4xl { font-size: clamp(1.625rem, 6vw, 2rem) !important; }
+  .text-3xl { font-size: clamp(1.375rem, 5vw, 1.75rem) !important; }
+
+  .py-48 { padding-top: 5rem !important; padding-bottom: 5rem !important; }
+  .py-40 { padding-top: 4.5rem !important; padding-bottom: 4.5rem !important; }
+  .py-32 { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+  .py-24 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+  .mb-24 { margin-bottom: 3rem !important; }
+  .mb-20 { margin-bottom: 2.5rem !important; }
+
+  #root > div > main > main > section:first-of-type {
+    height: 100vh;
+    height: 100svh;
+    min-height: 34rem;
+  }
+
+  #root > div > main > main > section:first-of-type > div:last-child {
+    align-items: center;
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+    padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  #root > div > main > main > section:first-of-type > div:last-child > div {
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  #root > div > main > main > section:first-of-type h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem) !important;
+    line-height: 0.9;
+    overflow-wrap: anywhere;
+  }
+
+  #root > div > main > main > section:first-of-type p {
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
